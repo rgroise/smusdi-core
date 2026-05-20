@@ -9,7 +9,7 @@ public class ServicesRegistrator : IServicesRegistrator
 {
     public IServiceCollection Add(IServiceCollection services, IConfiguration configuration)
     {
-        Console.WriteLine("[Smusdi.Sample.Controllers.Json] Services Registered !");
+        Console.WriteLine("[Smusdi.Sample.Controllers.Json] Services registered");
 
         var options = new PolymorphicConverterOptions("type", new Dictionary<string, Type>());
         options.SubTypes.Add("ruleCreationCommand", typeof(RuleCreationCommand));

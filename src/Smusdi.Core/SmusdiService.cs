@@ -1,5 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using System.IO.Abstractions;
+﻿using System.IO.Abstractions;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Rewrite;
@@ -18,6 +17,7 @@ using Smusdi.Core.Pipeline;
 using Smusdi.Core.Swagger;
 using Smusdi.Core.Validation;
 using Smusdi.Extensibility;
+using Smusdi.SourceGeneration;
 
 namespace Smusdi.Core;
 

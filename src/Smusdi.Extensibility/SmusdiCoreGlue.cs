@@ -1,4 +1,7 @@
-﻿namespace Smusdi.Core;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Smusdi.Extensibility;
 
 /// <summary>
 /// Lightweight hook used by the application to register generated services into Smusdi.Core.

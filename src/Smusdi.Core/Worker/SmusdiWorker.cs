@@ -2,7 +2,6 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
 using Smusdi.Core.Configuration;
-using Smusdi.Core.Extensibility;
 using Smusdi.Core.Helpers;
 using Smusdi.Core.Json;
 using Smusdi.Core.Logging;
@@ -46,9 +45,11 @@ public class SmusdiWorker
             .Configure<JsonOptions>(j => j.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
             .AddJsonSerializerWithJsonOptions()
             .AddScoped(typeof(IPipelineBuilder<>), typeof(PipelineBuilder<>))
-            .AddApplicationServices<IServicesRegistrator>(builder.Configuration)
             .AddWorkerTasks(builder.Configuration)
             .AddHostedService<WorkerTasksRunner>();
+
+        // If the application has registered an app initializer, invoke it.
+        SmusdiCoreGlue.AppRegistrator?.Invoke(builder.Services, builder.Configuration);
 
         this.HostBuilder = builder;
     }

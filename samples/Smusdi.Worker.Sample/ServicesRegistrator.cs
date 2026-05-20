@@ -9,6 +9,7 @@ internal sealed class ServicesRegistrator : IServicesRegistrator
 {
     public IServiceCollection Add(IServiceCollection services, IConfiguration configuration)
     {
+        Console.WriteLine("[Smusdi.Worker.Sample] Services registered");
         services.AddHttpClientWithClientCredentials<ISampleService, SampleService>(
             client =>
             {
