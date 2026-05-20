@@ -4,7 +4,7 @@
       "commandName": "Project",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "SMUSDI_SERVICE_NAME": "smusdi-sample",
+        "SMUSDI_SERVICE_NAME": "Smusdi.Sample",
         "SMUSDI_OAUTH_URL": "http://localhost:5200/realms/SMUSDI",
         "SMUSDI_CUSTOM_INFOS_FOLDER": "infos",
         "PSG_OAUTH_URL": "http://localhost:5200/realms/PSG"

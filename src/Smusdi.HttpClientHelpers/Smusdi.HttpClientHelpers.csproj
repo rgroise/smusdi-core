@@ -22,7 +22,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Smusdi.Extensibility\Smusdi.Extensibility.csproj" />
+    <ProjectReference Include="..\Smusdi.Extensibility\Smusdi.Extensibility.csproj" >
+      <PrivateAssets>All</PrivateAssets>
+    </ProjectReference>
   </ItemGroup>
 
 </Project>

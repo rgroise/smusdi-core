@@ -49,4 +49,5 @@
   <Project Path="src/Smusdi.Json/Smusdi.Json.csproj" />
   <Project Path="src/Smusdi.PostgreSQL/Smusdi.PostgreSQL.csproj" />
   <Project Path="src/Smusdi.Security/Smusdi.Security.csproj" />
+  <Project Path="src/Smusdi.SourceGeneration/Smusdi.SourceGeneration.csproj" Id="4643eae0-5f9d-41fc-900b-c3c574382d78" />
 </Solution>

@@ -21,15 +21,20 @@
   <ItemGroup>
     <PackageReference Include="Asp.Versioning.Mvc" />
     <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="Swashbuckle.AspNetCore" />
     <PackageReference Include="Scrutor" />
     <PackageReference Include="Serilog.AspNetCore" />
     <PackageReference Include="FluentValidation" />
     <PackageReference Include="System.IO.Abstractions" />
+    <PackageReference Include="ServiceScan.SourceGenerator" />
+
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Smusdi.Extensibility\Smusdi.Extensibility.csproj" />
     <ProjectReference Include="..\Smusdi.Json\Smusdi.Json.csproj" />
+    <ProjectReference Include="..\Smusdi.SourceGeneration\Smusdi.SourceGeneration.csproj" />
   </ItemGroup>
+
 </Project>

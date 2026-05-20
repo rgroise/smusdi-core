@@ -6,11 +6,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <EnableNETAnalyzers>True</EnableNETAnalyzers>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Smusdi.Security\Smusdi.Security.csproj" />
     <ProjectReference Include="..\PostgreSqlMigration\PostgreSqlMigration.csproj" />
+
+    <ProjectReference Include="..\..\src\Smusdi.SourceGeneration\Smusdi.SourceGeneration.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>

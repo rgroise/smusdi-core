@@ -1,7 +1,11 @@
-﻿using System.IO.Abstractions;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.IO.Abstractions;
+using System.Net.WebSockets;
+using System.Reflection;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Rewrite;
+using Microsoft.Extensions.Diagnostics.Metrics;
 using Microsoft.Extensions.FileProviders;
 using Serilog;
 using Smusdi.Core.Compression;
@@ -17,6 +21,7 @@ using Smusdi.Core.Pipeline;
 using Smusdi.Core.Swagger;
 using Smusdi.Core.Validation;
 using Smusdi.Extensibility;
+using Smusdi.SourceGeneration;
 
 namespace Smusdi.Core;
 
@@ -45,7 +50,9 @@ public class SmusdiService : IDisposable
         await service.RunAsync();
     }
 
+    [RequiresUnreferencedCode("Calls generated code")]
     public virtual void CreateAndInitializeBuider(string[] args)
+    //public virtual void CreateAndInitializeBuider(string[] args, Action<IServiceCollection, IConfiguration>[]? customRegistrators = null)
     {
         EnvFileHelper.ReadEnvFileIfExists();
         var webApplicationOptions = new WebApplicationOptions
@@ -116,8 +123,24 @@ public class SmusdiService : IDisposable
             .AddScoped(typeof(IPipelineBuilder<>), typeof(PipelineBuilder<>))
             .SetupMultipartMaxSizes(smusdiOptions)
             .AddJsonSerializerWithJsonOptions()
-            .AddApplicationServices<IServicesRegistrator>(builder.Configuration)
             .AddBeforeRunImplementations(builder.Configuration);
+
+        //Assembly.GetEntryAssembly()
+        //    ?.GetType("AutoRegistratorGen")
+        //    ?.GetMethod("Register")
+        //    ?.Invoke(null, [builder.Services, builder.Configuration]);
+
+        var entrypoint = Thread.GetDomain().FriendlyName;
+        var inst = Activator.CreateInstanceFrom($"{entrypoint}.dll", "AutoRegistratorGen");
+        var genType = inst?.GetType();
+        var genTest = genType?.GetMethod("Test");
+        var genRegistrator = genType?.GetMethod("Register");
+
+
+
+
+        genTest?.Invoke(null, null);
+        genRegistrator?.Invoke(null, [builder.Services, builder.Configuration]);
 
         this.WebApplicationBuilder = builder;
     }

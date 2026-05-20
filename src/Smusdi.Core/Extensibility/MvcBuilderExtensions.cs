@@ -4,13 +4,16 @@ namespace Smusdi.Core.Extensibility;
 
 public static class MvcBuilderExtensions
 {
-    public static IMvcBuilder AddParts(this IMvcBuilder mvcBuilder, SmusdiOptions smusdiOptions)
+    extension(IMvcBuilder mvcBuilder)
     {
-        foreach (var assembly in ScrutorHelpers.GetAllReferencedAssembliesWithTypeAssignableTo<ControllerBase>(smusdiOptions))
+        public IMvcBuilder AddParts(SmusdiOptions smusdiOptions)
         {
-            mvcBuilder.AddApplicationPart(assembly);
-        }
+            foreach (var assembly in ScrutorHelpers.GetAllReferencedAssembliesWithTypeAssignableTo<ControllerBase>(smusdiOptions))
+            {
+                mvcBuilder.AddApplicationPart(assembly);
+            }
 
-        return mvcBuilder;
+            return mvcBuilder;
+        }
     }
 }

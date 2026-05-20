@@ -4,27 +4,36 @@ namespace Smusdi.Core.Extensibility;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddApplicationServices<T>(this IServiceCollection services, IConfiguration configuration)
-        where T : IBaseServicesRegistrator
+    extension(IServiceCollection services)
     {
-        var registrators = ScrutorHelpers.GetImplementationsOf<T>(configuration);
-        foreach (var registrator in registrators)
+        public IServiceCollection AddApplicationServices<T>(IConfiguration configuration)
+        where T : IBaseServicesRegistrator
         {
-            registrator.Add(services, configuration);
+            var registrators = ScrutorHelpers.GetImplementationsOf<T>(configuration);
+            foreach (var registrator in registrators)
+            {
+                registrator.Add(services, configuration);
+            }
+
+            return services;
         }
 
-        return services;
-    }
+        public IServiceCollection AddBeforeRunImplementations(IConfiguration configuration)
+        {
+            var smusdiOptions = SmusdiOptions.GetSmusdiOptions(configuration);
+            services.Scan(scan => scan
+                .FromAssembliesOrApplicationDependencies(smusdiOptions)
+                .AddClasses(c => c.AssignableTo<IBeforeRun>().Where(t => !t.IsAbstract && !t.IsGenericTypeDefinition), false)
+                .AsImplementedInterfaces()
+                .WithScopedLifetime());
 
-    public static IServiceCollection AddBeforeRunImplementations(this IServiceCollection services, IConfiguration configuration)
-    {
-        var smusdiOptions = SmusdiOptions.GetSmusdiOptions(configuration);
-        services.Scan(scan => scan
-            .FromAssembliesOrApplicationDependencies(smusdiOptions)
-            .AddClasses(c => c.AssignableTo<IBeforeRun>().Where(t => !t.IsAbstract && !t.IsGenericTypeDefinition), false)
-            .AsImplementedInterfaces()
-            .WithScopedLifetime());
+            return services;
+        }
 
-        return services;
+        public IServiceCollection AddApplicationServicesAOT(IConfiguration configuration)
+        {
+            AotRegistrator.RegisterServices(services, configuration);
+            return services;
+        }
     }
 }
