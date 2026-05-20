@@ -37,4 +37,8 @@
     <ProjectReference Include="..\Smusdi.SourceGeneration\Smusdi.SourceGeneration.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="SourceGeneration\" />
+  </ItemGroup>
+
 </Project>

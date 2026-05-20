@@ -8,7 +8,7 @@ internal class ServicesRegistrator : IServicesRegistrator
 {
     public IServiceCollection Add(IServiceCollection services, IConfiguration configuration)
     {
-        Console.WriteLine("[Smusdi.Sample.BackgroundServices.ServicesRegistrator] Services Registered !");
+        Console.WriteLine("[Smusdi.Sample.BackgroundServices] Services Registered !");
 
         return services.AddHostedService<HelloDeferredBackgroundService>()
             .AddHostedService<CoucoucDeferredBackgroundService>();

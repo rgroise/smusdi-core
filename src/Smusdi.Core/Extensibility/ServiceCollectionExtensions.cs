@@ -29,11 +29,5 @@ public static class ServiceCollectionExtensions
 
             return services;
         }
-
-        public IServiceCollection AddApplicationServicesAOT(IConfiguration configuration)
-        {
-            AotRegistrator.RegisterServices(services, configuration);
-            return services;
-        }
     }
 }

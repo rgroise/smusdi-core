@@ -5,19 +5,22 @@ using Smusdi.Extensibility;
 namespace Smusdi.SourceGeneration;
 
 [Generator]
-public partial class TestGenerator : IIncrementalGenerator
+public partial class ServiceRegistratorGenerator : IIncrementalGenerator
 {
-    private static int cdCount = 0;
+    private static int predicateCount = 0;
+    private static int initCount = 0;
+    private static int genCount = 0;
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
         var provider = context.SyntaxProvider.CreateSyntaxProvider(
             (node, _) =>
         {
+            predicateCount++;
             return node is ClassDeclarationSyntax;
         }, (ctx, _) =>
         {
-            cdCount++;
+            initCount++;
             var node = ctx.Node;
             return ctx.SemanticModel.GetDeclaredSymbol(node);
         })
@@ -29,29 +32,33 @@ public partial class TestGenerator : IIncrementalGenerator
         context.RegisterSourceOutput(provider, (ctx, symbols) =>
         {
             var source = $$"""
+                using System.Runtime.CompilerServices;
                 using Microsoft.Extensions.Configuration;
                 using Microsoft.Extensions.DependencyInjection;
                 using System.Diagnostics.CodeAnalysis;
 
-                // Found {{string.Join(", ", symbols)}}
-                // gen ran {{cdCount}} times
+                // Predicate ran {{predicateCount}} times
+                // Initialization ran {{initCount}} times
+                // Generator ran {{++genCount}} times
+
+                // Found {{symbols.Length}} service registrators
 
                 [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)]
-                public class AutoRegistratorGen
+                public static class SmusdiAutoRegistrator
                 {
-                    public static void Test() => Console.WriteLine("Test");
-
                     public static void Register(IServiceCollection services, IConfiguration conf)
                     {
-                        Console.WriteLine("[GENERATED] Hello World!");
-                        Console.WriteLine("[GENERATED] Found {{symbols.Length}} registrators");
+                        Console.WriteLine("[SmusdiAutoRegistrator] Found {{symbols.Length}} registrators");
 
                         {{string.Join("\n\t\t", symbols.Select(s => $"new {s}().Add(services, conf);"))}}
                     }
+
+                    [ModuleInitializer]
+                    public static void Init() => Smusdi.Core.SmusdiCoreGlue.SetAppRegistrator(Register);
                 }
                 """;
 
-            ctx.AddSource("HelloWorld.g.cs", source.ReplaceLineEndings());
+            ctx.AddSource("SmusdiAutoRegistrator.g.cs", source.ReplaceLineEndings());
         });
     }
 }
