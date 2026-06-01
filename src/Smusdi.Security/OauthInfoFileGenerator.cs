@@ -1,5 +1,4 @@
 ﻿using System.IO.Abstractions;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using Serilog;
@@ -9,10 +8,6 @@ namespace Smusdi.Security;
 
 public sealed class OauthInfoFileGenerator(IConfiguration configuration, IFileSystem fileSystem, ILogger logger) : IBeforeRun
 {
-    //should prob find a way to use the source gernrator and include generated class in build output
-    [ModuleInitializer]
-    public static void Init() => SmusdiCoreGlue.RegisterTypesForInterface([typeof(OauthInfoFileGenerator)], "IBeforeRun");
-
     public Task Execute()
     {
         var options = OauthOptions.GetOauthOptions(configuration);

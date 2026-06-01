@@ -14,7 +14,10 @@
     <PackageProjectUrl>https://lionmarc.github.io/smusdi-core/</PackageProjectUrl>
   </PropertyGroup>
 
+
+
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Smusdi.SourceGeneration\Smusdi.SourceGeneration.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\Smusdi.Extensibility\Smusdi.Extensibility.csproj" />
   </ItemGroup>
 
