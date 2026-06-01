@@ -2,12 +2,32 @@
 
 public static class SmusdiCoreGlue
 {
-    private static Dictionary<string, object[]> ImplemsRegistry { get; } = [];
+    private static Dictionary<string, List<Type>> TypesRegistry { get; } = [];
 
-    public static IEnumerable<T> GetImplementations<T>()
-        where T : class => ImplemsRegistry[typeof(T).Name]
-        .Select(x => x as T)
-        .OfType<T>();
+    public static List<Type> GetTypesForInterface<T>() => TypesRegistry[typeof(T).Name];
 
-    public static void RegisterImplementations(object[] implems, string interfaceName) => ImplemsRegistry[interfaceName] = implems;
+    public static IEnumerable<T> GetImplementationsWithDefaultConstructor<T>()
+        where T : class
+    {
+        var types = TypesRegistry[typeof(T).Name] ?? [];
+        foreach (var type in types)
+        {
+            if (type.GetConstructor([])?.Invoke([]) is T implem)
+            {
+                yield return implem;
+            }
+        }
+    }
+
+    public static void RegisterTypesForInterface(Type[] types, string interfaceName)
+    {
+        if (TypesRegistry.TryGetValue(interfaceName, out var list))
+        {
+            list.AddRange(types);
+        }
+        else
+        {
+            TypesRegistry[interfaceName] = [.. types];
+        }
+    }
 }

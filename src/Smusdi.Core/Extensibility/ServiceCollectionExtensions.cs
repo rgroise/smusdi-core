@@ -8,12 +8,10 @@ public static class ServiceCollectionExtensions
     {
         public IServiceCollection AddBeforeRunImplementations(IConfiguration configuration)
         {
-            var smusdiOptions = SmusdiOptions.GetSmusdiOptions(configuration);
-            services.Scan(scan => scan
-                .FromAssembliesOrApplicationDependencies(smusdiOptions)
-                .AddClasses(c => c.AssignableTo<IBeforeRun>().Where(t => !t.IsAbstract && !t.IsGenericTypeDefinition), false)
-                .AsImplementedInterfaces()
-                .WithScopedLifetime());
+            foreach (var implem in SmusdiCoreGlue.GetTypesForInterface<IBeforeRun>())
+            {
+                services.AddScoped(typeof(IBeforeRun), implem);
+            }
 
             return services;
         }

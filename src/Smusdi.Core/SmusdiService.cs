@@ -119,8 +119,7 @@ public class SmusdiService : IDisposable
             .AddJsonSerializerWithJsonOptions()
             .AddBeforeRunImplementations(builder.Configuration);
 
-        // If the application has registered an app initializer, invoke it.
-        var serviceRegistrators = SmusdiCoreGlue.GetImplementations<IServicesRegistrator>();
+        var serviceRegistrators = SmusdiCoreGlue.GetImplementationsWithDefaultConstructor<IServicesRegistrator>();
         foreach (var registrator in serviceRegistrators)
         {
             registrator.Add(builder.Services, builder.Configuration);

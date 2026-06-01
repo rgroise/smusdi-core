@@ -28,10 +28,10 @@ internal static class SourceGenHelper
 
                 public static class {{generatedClassName}}
                 {
-                    internal static object [] Implems {get; set; } = [{{string.Join(", ", symbols.Select(s => $"new {s}()"))}}];
+                    internal static Type [] Implems {get; set; } = [{{string.Join(", ", symbols.Select(s => $"typeof ({s})"))}}];
                 
                     [ModuleInitializer]
-                    public static void Init() => SmusdiCoreGlue.RegisterImplementations(Implems, "{{interfaceName}}");
+                    public static void Init() => SmusdiCoreGlue.RegisterTypesForInterface(Implems, "{{interfaceName}}");
                 }
                 """;
 

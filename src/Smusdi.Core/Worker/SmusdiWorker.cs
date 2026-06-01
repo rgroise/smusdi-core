@@ -48,7 +48,7 @@ public class SmusdiWorker
             .AddWorkerTasks(builder.Configuration)
             .AddHostedService<WorkerTasksRunner>();
 
-        var serviceRegistrators = SmusdiCoreGlue.GetImplementations<IServicesRegistrator>();
+        var serviceRegistrators = SmusdiCoreGlue.GetImplementationsWithDefaultConstructor<IServicesRegistrator>();
         foreach (var registrator in serviceRegistrators)
         {
             registrator.Add(builder.Services, builder.Configuration);
