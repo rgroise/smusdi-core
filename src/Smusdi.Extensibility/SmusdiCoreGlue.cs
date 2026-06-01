@@ -1,18 +1,13 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+﻿namespace Smusdi.Extensibility;
 
-namespace Smusdi.Extensibility;
-
-/// <summary>
-/// Lightweight hook used by the application to register generated services into Smusdi.Core.
-/// The application assembly (AutoRegistratorGen) should call SetAppRegistrator from a
-/// ModuleInitializer to keep Program.cs a one-liner while remaining NativeAOT-friendly.
-/// </summary>
 public static class SmusdiCoreGlue
 {
-    public static Action<IServiceCollection, IConfiguration>? TestingRegistrator { get; private set; }
-    public static Action<IServiceCollection, IConfiguration>? AppRegistrator { get; private set; }
+    private static Dictionary<string, object[]> ImplemsRegistry { get; } = [];
 
-    public static void SetAppRegistrator(Action<IServiceCollection, IConfiguration> registrator) => AppRegistrator = registrator;
-    public static void SetTestingRegistrator(Action<IServiceCollection, IConfiguration> registrator) => TestingRegistrator = registrator;
+    public static IEnumerable<T> GetImplementations<T>()
+        where T : class => ImplemsRegistry[typeof(T).Name]
+        .Select(x => x as T)
+        .OfType<T>();
+
+    public static void RegisterImplementations(object[] implems, string interfaceName) => ImplemsRegistry[interfaceName] = implems;
 }

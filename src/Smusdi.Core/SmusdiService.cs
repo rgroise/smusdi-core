@@ -120,7 +120,11 @@ public class SmusdiService : IDisposable
             .AddBeforeRunImplementations(builder.Configuration);
 
         // If the application has registered an app initializer, invoke it.
-        SmusdiCoreGlue.AppRegistrator?.Invoke(builder.Services, builder.Configuration);
+        var serviceRegistrators = SmusdiCoreGlue.GetImplementations<IServicesRegistrator>();
+        foreach (var registrator in serviceRegistrators)
+        {
+            registrator.Add(builder.Services, builder.Configuration);
+        }
 
         this.WebApplicationBuilder = builder;
     }

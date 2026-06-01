@@ -11,7 +11,5 @@ public partial class TestingServicesRegistratorGenerator : IIncrementalGenerator
         SourceGenHelper.GenerateAutoRegistratorForImplementations(
         context,
         DebugInfo,
-        "ITestingServicesRegistrator",
-        "SmusdiAutoRegistrator",
-        "SetTestingRegistrator");
+        "ITestingServicesRegistrator");
 }

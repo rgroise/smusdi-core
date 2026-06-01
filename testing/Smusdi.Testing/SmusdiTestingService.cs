@@ -36,7 +36,11 @@ public sealed class SmusdiTestingService : IAsyncDisposable, IDisposable
         var builder = this.SmusdiService.WebApplicationBuilder;
         if (builder != null)
         {
-            SmusdiCoreGlue.TestingRegistrator?.Invoke(builder.Services, builder.Configuration);
+            var serviceRegistrators = SmusdiCoreGlue.GetImplementations<ITestingServicesRegistrator>();
+            foreach (var registrator in serviceRegistrators)
+            {
+                registrator.Add(builder.Services, builder.Configuration);
+            }
 
             builder.Services.AddAuthentication(o =>
             {

@@ -6,16 +6,13 @@ namespace Smusdi.SourceGeneration;
 
 internal static class SourceGenHelper
 {
-    internal static void GenerateAutoRegistratorForImplementations(
-        IncrementalGeneratorInitializationContext context,
-        SourceGenDebugInfo debugInfo,
-        string interfaceName,
-        string generatedClassName,
-        string smusdiGlueRegistratorSetter)
+    internal static void GenerateAutoRegistratorForImplementations(IncrementalGeneratorInitializationContext context, SourceGenDebugInfo debugInfo, string interfaceName)
     {
         var provider = InterfaceImplementationsProviderFactory(context, debugInfo, interfaceName);
         context.RegisterSourceOutput(provider, (ctx, symbols) =>
         {
+            var generatedClassName = $"{interfaceName}AutoRegistrator";
+
             var source = $$"""
                 using Microsoft.Extensions.Configuration;
                 using Microsoft.Extensions.DependencyInjection;
@@ -31,15 +28,10 @@ internal static class SourceGenHelper
 
                 public static class {{generatedClassName}}
                 {
-                    internal static void Register(IServiceCollection services, IConfiguration conf)
-                    {
-                        Console.WriteLine("[{{generatedClassName}}] Found {{symbols.Length}} registrators");
-
-                        {{string.Join("\n\t\t", symbols.Select(s => $"new {s}().Add(services, conf);"))}}
-                    }
-
+                    internal static object [] Implems {get; set; } = [{{string.Join(", ", symbols.Select(s => $"new {s}()"))}}];
+                
                     [ModuleInitializer]
-                    public static void Init() => SmusdiCoreGlue.{{smusdiGlueRegistratorSetter}}(Register);
+                    public static void Init() => SmusdiCoreGlue.RegisterImplementations(Implems, "{{interfaceName}}");
                 }
                 """;
 
@@ -57,11 +49,11 @@ internal static class SourceGenHelper
             debugInfo.PredicateCount++;
             return node is ClassDeclarationSyntax;
         },
-        (ctx, _) =>
+        (ctx, cancellationToken) =>
         {
             debugInfo.InitCount++;
             var node = ctx.Node;
-            return ctx.SemanticModel.GetDeclaredSymbol(node);
+            return ctx.SemanticModel.GetDeclaredSymbol(node, cancellationToken);
         })
     .Where(
         symbol => symbol is INamedTypeSymbol nts &&

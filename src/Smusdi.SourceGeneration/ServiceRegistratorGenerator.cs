@@ -11,7 +11,5 @@ public partial class ServiceRegistratorGenerator : IIncrementalGenerator
         SourceGenHelper.GenerateAutoRegistratorForImplementations(
         context,
         DebugInfo,
-        "IServicesRegistrator",
-        "SmusdiAutoRegistrator",
-        "SetAppRegistrator");
+        "IServicesRegistrator");
 }
