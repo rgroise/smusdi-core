@@ -10,10 +10,9 @@ namespace Smusdi.Extensibility;
 /// </summary>
 public static class SmusdiCoreGlue
 {
+    public static Action<IServiceCollection, IConfiguration>? TestingRegistrator { get; private set; }
     public static Action<IServiceCollection, IConfiguration>? AppRegistrator { get; private set; }
 
-    public static void SetAppRegistrator(Action<IServiceCollection, IConfiguration> registrator)
-    {
-        AppRegistrator = registrator;
-    }
+    public static void SetAppRegistrator(Action<IServiceCollection, IConfiguration> registrator) => AppRegistrator = registrator;
+    public static void SetTestingRegistrator(Action<IServiceCollection, IConfiguration> registrator) => TestingRegistrator = registrator;
 }

@@ -6,18 +6,6 @@ public static class ServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddApplicationServices<T>(IConfiguration configuration)
-        where T : IBaseServicesRegistrator
-        {
-            var registrators = ScrutorHelpers.GetImplementationsOf<T>(configuration);
-            foreach (var registrator in registrators)
-            {
-                registrator.Add(services, configuration);
-            }
-
-            return services;
-        }
-
         public IServiceCollection AddBeforeRunImplementations(IConfiguration configuration)
         {
             var smusdiOptions = SmusdiOptions.GetSmusdiOptions(configuration);

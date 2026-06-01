@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Smusdi.Core;
-using Smusdi.Core.Extensibility;
+using Smusdi.Extensibility;
 using Smusdi.Testing.Http;
 
 namespace Smusdi.Testing;
@@ -36,7 +36,7 @@ public sealed class SmusdiTestingService : IAsyncDisposable, IDisposable
         var builder = this.SmusdiService.WebApplicationBuilder;
         if (builder != null)
         {
-            builder.Services.AddApplicationServices<ITestingServicesRegistrator>(builder.Configuration);
+            SmusdiCoreGlue.TestingRegistrator?.Invoke(builder.Services, builder.Configuration);
 
             builder.Services.AddAuthentication(o =>
             {
